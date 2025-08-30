@@ -26,8 +26,9 @@ test('should connect wallet from header', async ({ context, page, metamaskPage, 
   }
   await metamask.addNetwork(customNetwork)
 
-  // Verify that the wallet is connected by checking if the connect button shows the connected state
-  await expect(page.getByTestId('rk-connect-button')).toBeVisible();
+  // Verify that the wallet is connected by checking if the Thirdweb connect button shows the connected state
+  // Thirdweb ConnectWallet component shows different text when connected
+  await expect(page.getByTestId('thirdweb-connect-button')).toBeVisible();
 
   // The test is complete - wallet connection from header is successful
 })

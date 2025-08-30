@@ -5,8 +5,7 @@ A Next.js template for testing Web3 applications with Playwright and Synpress.
 This template provides a foundation for building and testing Web3 applications with:
 - Next.js 15 with React 19
 - Tailwind CSS for styling
-- RainbowKit for wallet connections
-- Wagmi for Ethereum interactions
+- Thirdweb for wallet connections and Web3 interactions
 - Playwright for end-to-end testing
 - Synpress for Web3-specific testing
 
@@ -35,7 +34,7 @@ This template provides a foundation for building and testing Web3 applications w
 
 You'll need a `.env.local` file with the following environment variables:
 
-- `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`: Project ID from [WalletConnect Cloud](https://cloud.walletconnect.com/)
+- `NEXT_PUBLIC_THIRDWEB_CLIENT_ID`: Client ID from [Thirdweb Dashboard](https://thirdweb.com/dashboard)
 
 ## Setup
 

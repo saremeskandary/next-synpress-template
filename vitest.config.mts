@@ -7,7 +7,7 @@ export default defineConfig({
         environment: 'jsdom',
         exclude: ['**/node_modules/**', '**/test/**', 'playwright-report/**', 'test-results/**'],
         deps: {
-            inline: ['wagmi', '@wagmi/core']
+            inline: ['@thirdweb-dev/react', '@thirdweb-dev/sdk']
         }
     },
 

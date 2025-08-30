@@ -8,6 +8,7 @@ const nextConfig = {
     basePath: "",
     assetPrefix: "",
     trailingSlash: true,
+    outputFileTracingRoot: process.cwd(),
 }
 
 module.exports = nextConfig

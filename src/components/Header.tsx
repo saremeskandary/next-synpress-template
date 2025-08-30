@@ -1,6 +1,6 @@
 "use client"
 
-import { ConnectButton } from "@rainbow-me/rainbowkit"
+import { ConnectWallet } from "@thirdweb-dev/react"
 
 export default function Header() {
     return (
@@ -12,7 +12,12 @@ export default function Header() {
 
             </div>
             <div className="flex items-center gap-4">
-                <ConnectButton />
+                <ConnectWallet
+                    theme="light"
+                    btnTitle="Connect Wallet"
+                    modalSize="wide"
+                    data-testid="thirdweb-connect-button"
+                />
             </div>
         </nav>
     )

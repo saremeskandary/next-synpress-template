@@ -2,24 +2,23 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { type ReactNode, useState } from "react"
-import { WagmiProvider } from "wagmi"
-import { lightTheme, RainbowKitProvider } from "@rainbow-me/rainbowkit"
-import { createRainbowKitConfig } from "@/rainbowKitConfig"
-import "@rainbow-me/rainbowkit/styles.css"
+import { ThirdwebProvider } from "@thirdweb-dev/react"
+import { createThirdwebConfig } from "@/thirdwebConfig"
 
 export function Providers(props: { children: ReactNode }) {
     const [queryClient] = useState(() => new QueryClient())
 
     // create config lazily inside the client component
-    const config = createRainbowKitConfig()
+    const config = createThirdwebConfig()
 
     return (
-        <WagmiProvider config={config}>
+        <ThirdwebProvider
+            clientId={config.clientId}
+            supportedChains={config.supportedChains}
+        >
             <QueryClientProvider client={queryClient}>
-                <RainbowKitProvider theme={lightTheme({ borderRadius: "medium" })}>
-                    {props.children}
-                </RainbowKitProvider>
+                {props.children}
             </QueryClientProvider>
-        </WagmiProvider>
+        </ThirdwebProvider>
     )
 }
