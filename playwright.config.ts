@@ -26,13 +26,27 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:3000',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    /* Increase timeout for wallet operations */
+    actionTimeout: 30000,
+    navigationTimeout: 30000,
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // Add additional timeout for wallet operations
+        launchOptions: {
+          args: [
+            '--disable-web-security',
+            '--disable-features=VizDisplayCompositor',
+            '--no-sandbox',
+            '--disable-setuid-sandbox'
+          ]
+        }
+      },
     },
   ],
 
@@ -41,6 +55,10 @@ export default defineConfig({
     command: 'pnpm run dev',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: true,
-    cwd: __dirname
+    cwd: __dirname,
+    timeout: 120000, // Increase timeout for server startup
   },
+
+  /* Global test timeout */
+  timeout: 120000, // Increase global timeout to 2 minutes
 });

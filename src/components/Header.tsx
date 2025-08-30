@@ -17,6 +17,7 @@ export default function Header() {
                     btnTitle="Connect Wallet"
                     modalSize="wide"
                     data-testid="thirdweb-connect-button"
+                    data-test="connect-wallet-button"
                 />
             </div>
         </nav>
